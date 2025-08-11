@@ -85,4 +85,64 @@ public class WedstrijdRepository : BaseRepository, IWedstrijdRepository
         const string sql = "DELETE FROM Wedstrijd WHERE id = @id;";
         return con.Execute(sql, new { id });
     }
+
+    
+    public IEnumerable<PloegStat> GetPloegStats()
+    {
+        const string sql = @"
+            SELECT  p.id       AS PloegId,
+                    p.naam     AS PloegNaam,
+                    SUM(CASE WHEN w.id IS NULL THEN 0 ELSE 1 END) AS Gespeeld,
+                    SUM(CASE 
+                            WHEN (w.ploeg1id = p.id AND w.uitslagploeg1 > w.uitslagploeg2) OR
+                                 (w.ploeg2id = p.id AND w.uitslagploeg2 > w.uitslagploeg1)
+                            THEN 1 ELSE 0 END) AS Gewonnen,
+                    SUM(CASE 
+                            WHEN w.uitslagploeg1 = w.uitslagploeg2 AND (w.ploeg1id = p.id OR w.ploeg2id = p.id)
+                            THEN 1 ELSE 0 END) AS Gelijk,
+                    SUM(CASE 
+                            WHEN (w.ploeg1id = p.id AND w.uitslagploeg1 < w.uitslagploeg2) OR
+                                 (w.ploeg2id = p.id AND w.uitslagploeg2 < w.uitslagploeg1)
+                            THEN 1 ELSE 0 END) AS Verloren
+            FROM Ploeg p
+            LEFT JOIN Wedstrijd w
+                   ON w.ploeg1id = p.id OR w.ploeg2id = p.id
+            GROUP BY p.id, p.naam
+            ORDER BY p.naam;";
+
+        using IDbConnection db = new SqlConnection(ConnectionString);
+        return db.Query<PloegStat>(sql);
+    }
+
+    
+    public PloegStat GetPloegResult(int ploegId)
+    {
+        const string sql = @"
+            SELECT  p.id       AS PloegId,
+                    p.naam     AS PloegNaam,
+                    SUM(CASE WHEN w.id IS NULL THEN 0 ELSE 1 END) AS Gespeeld,
+                    SUM(CASE 
+                            WHEN (w.ploeg1id = p.id AND w.uitslagploeg1 > w.uitslagploeg2) OR
+                                 (w.ploeg2id = p.id AND w.uitslagploeg2 > w.uitslagploeg1)
+                            THEN 1 ELSE 0 END) AS Gewonnen,
+                    SUM(CASE 
+                            WHEN w.uitslagploeg1 = w.uitslagploeg2 AND (w.ploeg1id = p.id OR w.ploeg2id = p.id)
+                            THEN 1 ELSE 0 END) AS Gelijk,
+                    SUM(CASE 
+                            WHEN (w.ploeg1id = p.id AND w.uitslagploeg1 < w.uitslagploeg2) OR
+                                 (w.ploeg2id = p.id AND w.uitslagploeg2 < w.uitslagploeg1)
+                            THEN 1 ELSE 0 END) AS Verloren
+            FROM Ploeg p
+            LEFT JOIN Wedstrijd w
+                   ON w.ploeg1id = p.id OR w.ploeg2id = p.id
+            WHERE p.id = @ploegId
+            GROUP BY p.id, p.naam;";
+
+        using var con = new SqlConnection(ConnectionString);
+        
+        var result = con.QuerySingleOrDefault<PloegStat>(sql, new { ploegId })
+                     ?? new PloegStat { PloegId = ploegId, PloegNaam = "", Gespeeld = 0, Gewonnen = 0, Gelijk = 0, Verloren = 0 };
+
+        return result;
+    }
 }

@@ -17,6 +17,7 @@
             Routing.RegisterRoute(nameof(WedstrijdDetailPage), typeof(WedstrijdDetailPage));
             Routing.RegisterRoute(nameof(ClubsPloegenPage), typeof(ClubsPloegenPage));
             Routing.RegisterRoute(nameof(PloegenSpelersPage), typeof(PloegenSpelersPage));
+            Routing.RegisterRoute(nameof(PloegStatsPage), typeof(PloegStatsPage));
 
         }
     }
