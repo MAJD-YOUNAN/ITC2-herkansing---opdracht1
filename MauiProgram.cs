@@ -1,5 +1,11 @@
 ﻿using Microsoft.Extensions.Logging;
 
+using ITC2Wedstrijd.Data.IRepository;
+using ITC2Wedstrijd.Data.Repository;
+using ITC2Wedstrijd.ViewModels;
+using ITC2Wedstrijd.Views;
+
+
 namespace ITC2Wedstrijd
 {
     public static class MauiProgram
@@ -26,6 +32,10 @@ namespace ITC2Wedstrijd
             builder.Services.AddSingleton<PloegRepository>();
             builder.Services.AddSingleton<SpelerPloegRepository>();
 
+            builder.Services.AddSingleton<IWedstrijdRepository, WedstrijdRepository>();
+
+
+
             builder.Services.AddTransient<CategoriePage>();
             builder.Services.AddTransient<ClubPage>();
             builder.Services.AddTransient<SportPage>();
@@ -34,6 +44,9 @@ namespace ITC2Wedstrijd
             builder.Services.AddTransient<ToewijzenPage>();
             builder.Services.AddTransient<MainPage>();
 
+            builder.Services.AddTransient<WedstrijdPage>();
+
+
             builder.Services.AddSingleton<CategorieViewModel>();
             builder.Services.AddSingleton<ClubViewModel>();
             builder.Services.AddSingleton<SportViewModel>();
@@ -41,6 +54,8 @@ namespace ITC2Wedstrijd
             builder.Services.AddSingleton<PloegViewModel>();
             builder.Services.AddTransient<ToewijzenViewModel>();
             builder.Services.AddTransient<BaseViewModel>();
+
+            builder.Services.AddTransient<WedstrijdViewModel>();
 
             return builder.Build();
         }

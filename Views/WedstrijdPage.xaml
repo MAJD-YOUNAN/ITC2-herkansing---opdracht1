@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="ITC2Wedstrijd.Views.WedstrijdPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:vm="clr-namespace:ITC2Wedstrijd.ViewModels"
+    Title="Wedstrijden">
+
+   <!-- <ContentPage.BindingContext>
+        <vm:WedstrijdViewModel />
+    </ContentPage.BindingContext> -->
+
+    <VerticalStackLayout Padding="16" Spacing="10">
+        <Button Text="Vernieuwen" Clicked="Refresh_Clicked" />
+        <CollectionView ItemsSource="{Binding Wedstrijden}">
+            <CollectionView.Header>
+                <Grid ColumnDefinitions="*,*,*,*,*"
+                      Padding="0,0,0,6">
+                    <Label Text="Datum" FontAttributes="Bold"/>
+                    <Label Text="Thuis" Grid.Column="1" FontAttributes="Bold"/>
+                    <Label Text="Uit" Grid.Column="2" FontAttributes="Bold"/>
+                    <Label Text="ThuisScore" Grid.Column="3" FontAttributes="Bold"/>
+                    <Label Text="UitScore" Grid.Column="4" FontAttributes="Bold"/>
+                </Grid>
+            </CollectionView.Header>
+
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid ColumnDefinitions="*,*,*,*,*" Padding="0,6">
+                        <Label Text="{Binding Datum, StringFormat='{}{0:dd/MM/yyyy}'}" />
+                        <Label Text="{Binding Thuis}" Grid.Column="1" />
+                        <Label Text="{Binding Uit}" Grid.Column="2" />
+                        <Label Text="{Binding ThuisScore}" Grid.Column="3" />
+                        <Label Text="{Binding UitScore}" Grid.Column="4" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+
+        </CollectionView>
+    </VerticalStackLayout>
+</ContentPage>
