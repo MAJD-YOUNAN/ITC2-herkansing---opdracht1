@@ -47,10 +47,10 @@ namespace ITC2Wedstrijd
 
             builder.Services.AddTransient<WedstrijdPage>();
             builder.Services.AddTransient<WedstrijdDetailPage>();
+            builder.Services.AddTransient<ClubsPloegenPage>();
 
 
 
-            
 
             builder.Services.AddSingleton<CategorieViewModel>();
             builder.Services.AddSingleton<ClubViewModel>();
@@ -62,6 +62,7 @@ namespace ITC2Wedstrijd
 
             builder.Services.AddTransient<WedstrijdViewModel>();
             builder.Services.AddTransient<WedstrijdDetailViewModel>();
+            builder.Services.AddTransient<ClubsPloegenViewModel>();
 
             return builder.Build();
         }

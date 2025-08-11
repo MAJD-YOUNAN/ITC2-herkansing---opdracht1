@@ -15,7 +15,7 @@
                 Style="{StaticResource Headline}"
                 SemanticProperties.HeadingLevel="Level1" />
 
-            <Grid RowDefinitions="*,*" ColumnDefinitions="*,*,*" >
+            <Grid RowDefinitions="auto,auto,auto" ColumnDefinitions="*,*,*" >
                 <Button Text="Wedstrijd" Grid.Row="0" Grid.Column="0" Command="{Binding GoToWedstrijdCommand}" Margin="50"/>
 
                 <Button Text="Speler" Grid.Row="0" Grid.Column="1"  Command="{Binding GoToSpelerCommand}" Margin="50"/>
@@ -23,7 +23,14 @@
                 <Button Text="Club" Grid.Row="1" Grid.Column="0"  Command="{Binding GoToClubCommand}" Margin="50"/>
                 <Button Text="Categorie" Grid.Row="1" Grid.Column="1"  Command="{Binding GoToCategorieCommand}" Margin="50"/>
                 <Button Text="Sport" Grid.Row="1" Grid.Column="2"  Command="{Binding GoToSportCommand}" Margin="50"/>
-            </Grid>               
+
+                <Button Text="Clubs &amp; Ploegen" Grid.Row="2" Grid.ColumnSpan="1" Margin="50" Command="{Binding GoToClubsPloegenCommand}" />
+
+
+
+            </Grid>
+
+           
 
         </VerticalStackLayout>
     </ScrollView>
