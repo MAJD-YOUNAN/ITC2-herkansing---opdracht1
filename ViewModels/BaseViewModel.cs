@@ -65,5 +65,23 @@ namespace ITC2Wedstrijd.ViewModels
         }
 
 
+
+        // BaseViewModel.cs
+        [RelayCommand]
+        public static async Task GoToPloegStatsAsync()
+        {
+            try
+            {
+                await Shell.Current.GoToAsync(nameof(PloegStatsPage));
+            }
+            catch (Exception ex)
+            {
+                await Shell.Current.DisplayAlert("Nav error", ex.Message, "OK");
+            }
+        }
+
+
+
+
     }
 }

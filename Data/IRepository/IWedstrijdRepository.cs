@@ -10,4 +10,8 @@ public interface IWedstrijdRepository
     int Insert(Wedstrijd w);
     int Update(Wedstrijd w);
     int Delete(int id);
+
+    IEnumerable<PloegStat> GetPloegStats();
+    PloegStat GetPloegResult(int ploegId);
+
 }
