@@ -58,6 +58,11 @@ namespace ITC2Wedstrijd.ViewModels
             await Shell.Current.GoToAsync(nameof(ClubsPloegenPage));
         }
 
+        [RelayCommand]
+        public static async Task GoToPloegenSpelersAsync()
+        {
+            await Shell.Current.GoToAsync(nameof(PloegenSpelersPage));
+        }
 
 
     }

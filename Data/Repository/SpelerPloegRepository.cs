@@ -79,5 +79,22 @@ namespace ITC2Wedstrijd.Data
             return affectedRows == 1;
         }
 
+
+        public IEnumerable<PloegSpelerItem> GetPloegenMetSpelers()
+        {
+            const string sql = @"
+                SELECT  p.id     AS PloegId,
+                        p.naam   AS PloegNaam,
+                        s.id     AS SpelerId,
+                        s.naam   AS SpelerNaam
+                FROM SpelerPloeg sp
+                JOIN Ploeg  p ON p.id = sp.ploegid
+                JOIN Speler s ON s.id = sp.spelerid
+                ORDER BY p.naam, s.naam;";
+
+            using IDbConnection db = new SqlConnection(ConnectionString);
+            return db.Query<PloegSpelerItem>(sql);
+        }
+
     }
 }
