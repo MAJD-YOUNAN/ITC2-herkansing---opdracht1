@@ -3,6 +3,7 @@ using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
 using ITC2Wedstrijd.Data.IRepository;
 using ITC2Wedstrijd.Models;
+using CommunityToolkit.Mvvm.Input;
 
 namespace ITC2Wedstrijd.ViewModels;
 
@@ -24,5 +25,18 @@ public partial class WedstrijdViewModel : BaseViewModel
     {
         var list = _repo.GetAllForList();
         Wedstrijden = new ObservableCollection<WedstrijdListItem>(list);
+    }
+
+
+
+    [RelayCommand]
+    private async Task NieuwAsync()
+        => await Shell.Current.GoToAsync(nameof(WedstrijdDetailPage));
+
+    [RelayCommand]
+    private async Task OpenDetailAsync(WedstrijdListItem? item)
+    {
+        if (item is null) return;
+        await Shell.Current.GoToAsync($"{nameof(WedstrijdDetailPage)}?id={item.Id}");
     }
 }

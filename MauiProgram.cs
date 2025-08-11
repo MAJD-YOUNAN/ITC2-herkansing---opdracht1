@@ -36,6 +36,7 @@ namespace ITC2Wedstrijd
 
 
 
+
             builder.Services.AddTransient<CategoriePage>();
             builder.Services.AddTransient<ClubPage>();
             builder.Services.AddTransient<SportPage>();
@@ -45,7 +46,11 @@ namespace ITC2Wedstrijd
             builder.Services.AddTransient<MainPage>();
 
             builder.Services.AddTransient<WedstrijdPage>();
+            builder.Services.AddTransient<WedstrijdDetailPage>();
 
+
+
+            
 
             builder.Services.AddSingleton<CategorieViewModel>();
             builder.Services.AddSingleton<ClubViewModel>();
@@ -56,6 +61,7 @@ namespace ITC2Wedstrijd
             builder.Services.AddTransient<BaseViewModel>();
 
             builder.Services.AddTransient<WedstrijdViewModel>();
+            builder.Services.AddTransient<WedstrijdDetailViewModel>();
 
             return builder.Build();
         }

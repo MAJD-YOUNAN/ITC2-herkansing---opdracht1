@@ -3,19 +3,21 @@
     x:Class="ITC2Wedstrijd.Views.WedstrijdPage"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
-    xmlns:vm="clr-namespace:ITC2Wedstrijd.ViewModels"
-    Title="Wedstrijden">
-
-   <!-- <ContentPage.BindingContext>
-        <vm:WedstrijdViewModel />
-    </ContentPage.BindingContext> -->
+    Title="Wedstrijden"
+    x:Name="ThisPage">
 
     <VerticalStackLayout Padding="16" Spacing="10">
-        <Button Text="Vernieuwen" Clicked="Refresh_Clicked" />
-        <CollectionView ItemsSource="{Binding Wedstrijden}">
+
+        <HorizontalStackLayout Spacing="12">
+            <Button Text="Vernieuwen" Clicked="Refresh_Clicked" />
+            <Button Text="Nieuw" Command="{Binding NieuwCommand}" />
+        </HorizontalStackLayout>
+
+       
+        <CollectionView ItemsSource="{Binding Wedstrijden}"
+                        SelectionMode="None">
             <CollectionView.Header>
-                <Grid ColumnDefinitions="*,*,*,*,*"
-                      Padding="0,0,0,6">
+                <Grid ColumnDefinitions="*,*,*,*,*" Padding="0,0,0,6">
                     <Label Text="Datum" FontAttributes="Bold"/>
                     <Label Text="Thuis" Grid.Column="1" FontAttributes="Bold"/>
                     <Label Text="Uit" Grid.Column="2" FontAttributes="Bold"/>
@@ -27,6 +29,13 @@
             <CollectionView.ItemTemplate>
                 <DataTemplate>
                     <Grid ColumnDefinitions="*,*,*,*,*" Padding="0,6">
+                        
+                        <Grid.GestureRecognizers>
+                            <TapGestureRecognizer
+                                Command="{Binding Source={x:Reference ThisPage}, Path=BindingContext.OpenDetailCommand}"
+                                CommandParameter="{Binding .}" />
+                        </Grid.GestureRecognizers>
+
                         <Label Text="{Binding Datum, StringFormat='{}{0:dd/MM/yyyy}'}" />
                         <Label Text="{Binding Thuis}" Grid.Column="1" />
                         <Label Text="{Binding Uit}" Grid.Column="2" />
@@ -35,7 +44,6 @@
                     </Grid>
                 </DataTemplate>
             </CollectionView.ItemTemplate>
-
         </CollectionView>
     </VerticalStackLayout>
 </ContentPage>
