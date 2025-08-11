@@ -21,4 +21,7 @@
     <ShellContent Title="Ploeg"
                     ContentTemplate="{DataTemplate views:PloegPage}" />
 
+    <ShellContent Title="Wedstrijden"
+                  ContentTemplate="{DataTemplate views:WedstrijdPage}" />
+
 </Shell>

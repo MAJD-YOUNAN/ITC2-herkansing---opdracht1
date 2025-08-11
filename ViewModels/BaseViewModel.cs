@@ -43,5 +43,14 @@ namespace ITC2Wedstrijd.ViewModels
         {
             await Shell.Current.GoToAsync(nameof(PloegPage));
         }
+
+
+        [RelayCommand]
+        public static async Task GoToWedstrijdAsync()
+        {
+            await Shell.Current.GoToAsync(nameof(WedstrijdPage));
+        }
+
+
     }
 }
