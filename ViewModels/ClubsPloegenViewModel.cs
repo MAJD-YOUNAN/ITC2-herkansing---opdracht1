@@ -9,7 +9,6 @@ namespace ITC2Wedstrijd.ViewModels
     {
         private readonly ClubRepository _clubRepo;
 
-        // Elke ClubGroep is zelf een collectie van ploeg-namen
         public ObservableCollection<ClubGroep> ClubsMetPloegen { get; } = new();
 
         public ClubsPloegenViewModel(ClubRepository clubRepo)
