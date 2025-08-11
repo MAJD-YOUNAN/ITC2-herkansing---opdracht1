@@ -37,6 +37,13 @@
             </HorizontalStackLayout>
 
 
+            <Label Text="{Binding ErrorText}" 
+       TextColor="Red" 
+       FontAttributes="Bold"
+       IsVisible="{Binding ErrorText, Converter={StaticResource NullToBoolConverter}}" />
+
+
+
         </VerticalStackLayout>
     </ScrollView>
 </ContentPage>

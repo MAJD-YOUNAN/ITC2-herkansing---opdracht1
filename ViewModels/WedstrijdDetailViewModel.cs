@@ -36,6 +36,8 @@ public partial class WedstrijdDetailViewModel : BaseViewModel, IQueryAttributabl
     [ObservableProperty] private int thuisPloegScore;
     [ObservableProperty] private int uitPloegScore;
 
+    [ObservableProperty] private string? errorText;
+
     public void ApplyQueryAttributes(IDictionary<string, object> query)
     {
         LoadPloegen();
@@ -53,13 +55,13 @@ public partial class WedstrijdDetailViewModel : BaseViewModel, IQueryAttributabl
             GeselecteerdeUitPloeg = null;
             ThuisPloegScore = 0;
             UitPloegScore = 0;
+            ErrorText = null;
         }
     }
 
     private void LoadPloegen()
     {
         Ploegen.Clear();
-        
         foreach (var p in _ploegRepo.PloegOphalen())
             Ploegen.Add(p);
     }
@@ -77,28 +79,46 @@ public partial class WedstrijdDetailViewModel : BaseViewModel, IQueryAttributabl
 
         GeselecteerdeThuisPloeg = Ploegen.FirstOrDefault(x => x.Id == w.ThuisPloegId);
         GeselecteerdeUitPloeg = Ploegen.FirstOrDefault(x => x.Id == w.UitPloegId);
+        ErrorText = null;
+    }
+
+    private bool Validate()
+    {
+        var fouten = new List<string>();
+
+        if (GeselecteerdeThuisPloeg is null)
+            fouten.Add("Ploeg 1 mag niet leeg zijn.");
+
+        if (GeselecteerdeUitPloeg is null)
+            fouten.Add("Ploeg 2 mag niet leeg zijn.");
+
+        if (GeselecteerdeThuisPloeg != null && GeselecteerdeUitPloeg != null &&
+            GeselecteerdeThuisPloeg.Id == GeselecteerdeUitPloeg.Id)
+            fouten.Add("Ploeg 1 moet verschillend zijn van Ploeg 2.");
+
+        ErrorText = fouten.Count > 0 ? string.Join("\n", fouten) : null;
+        return fouten.Count == 0;
     }
 
     [RelayCommand]
     private async Task OpslaanAsync()
     {
-
+        if (!Validate())
+            return;
 
         try
         {
-            IsBusy = true;
-
             var w = new Wedstrijd
             {
                 Id = Id,
                 Datum = Datum,
-                ThuisPloegId = GeselecteerdeThuisPloeg?.Id ?? 0,
-                UitPloegId = GeselecteerdeUitPloeg?.Id ?? 0,
+                ThuisPloegId = GeselecteerdeThuisPloeg!.Id,
+                UitPloegId = GeselecteerdeUitPloeg!.Id,
                 ThuisPloegScore = ThuisPloegScore,
                 UitPloegScore = UitPloegScore
             };
 
-            if (Id == 0)
+            if (IsNew)
             {
                 Id = _wedRepo.Insert(w);
                 await Shell.Current.DisplayAlert("OK", "Wedstrijd toegevoegd.", "Top");
@@ -115,10 +135,6 @@ public partial class WedstrijdDetailViewModel : BaseViewModel, IQueryAttributabl
         {
             await Shell.Current.DisplayAlert("Fout", ex.Message, "OK");
         }
-        finally
-        {
-            IsBusy = false;
-        }
     }
 
     [RelayCommand]
@@ -133,16 +149,9 @@ public partial class WedstrijdDetailViewModel : BaseViewModel, IQueryAttributabl
         var ok = await Shell.Current.DisplayAlert("Bevestigen", "Wedstrijd verwijderen?", "Ja", "Nee");
         if (!ok) return;
 
-        try
-        {
-            _wedRepo.Delete(Id);
-            await Shell.Current.DisplayAlert("OK", "Wedstrijd verwijderd.", "OK");
-            await Shell.Current.GoToAsync("..");
-        }
-        catch (Exception ex)
-        {
-            await Shell.Current.DisplayAlert("Fout", ex.Message, "OK");
-        }
+        _wedRepo.Delete(Id);
+        await Shell.Current.DisplayAlert("OK", "Wedstrijd verwijderd.", "OK");
+        await Shell.Current.GoToAsync("..");
     }
 
     [RelayCommand]
@@ -152,5 +161,6 @@ public partial class WedstrijdDetailViewModel : BaseViewModel, IQueryAttributabl
         GeselecteerdeUitPloeg = null;
         ThuisPloegScore = 0;
         UitPloegScore = 0;
+        ErrorText = null;
     }
 }
