@@ -1,17 +1,12 @@
-﻿
-namespace ITC2Wedstrijd.Models
-{
-    public class Wedstrijd
-    {
-        public int Id { get; set; }
-        public int PloegId1 { get; set; }
-        public int PloegId2 { get; set; }
-        public Ploeg Ploeg1 { get; set;}
-        public Ploeg Ploeg2 { get; set;}
+﻿namespace ITC2Wedstrijd.Models;
 
-        [DataType(DataType.Date)]
-        public DateTime Datum { get; set; }
-        public int UitslagPloeg1 { get; set; }
-        public int UitslagPloeg2 { get; set; }
-    }
+public class Wedstrijd
+{
+    public int Id { get; set; }
+    public DateTime Datum { get; set; }
+    public int ThuisPloegId { get; set; }
+    public int UitPloegId { get; set; }
+    public int ThuisPloegScore { get; set; }
+    public int UitPloegScore { get; set; }
 }
+
