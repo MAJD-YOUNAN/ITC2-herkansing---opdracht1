@@ -45,5 +45,19 @@ namespace ITC2Wedstrijd.Data
                return affectedRows == 1;
 
         }
+
+        public IEnumerable<ClubPloegItem> GetClubsMetPloegen()
+        {
+            using var db = new SqlConnection(ConnectionString);
+            const string sql = @"
+                SELECT  c.Id   AS ClubId,
+                        c.Naam AS ClubNaam,
+                        p.Id   AS PloegId,
+                        p.Naam AS PloegNaam
+                FROM Club c
+                LEFT JOIN Ploeg p ON p.ClubId = c.Id
+                ORDER BY c.Naam, p.Naam;";
+            return db.Query<ClubPloegItem>(sql);
+        }
     }
 }

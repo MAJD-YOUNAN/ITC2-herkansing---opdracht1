@@ -73,6 +73,9 @@
 	  <MauiXaml Update="Views\ClubPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
+	  <MauiXaml Update="Views\ClubsPloegenPage.xaml">
+	    <Generator>MSBuild:Compile</Generator>
+	  </MauiXaml>
 	  <MauiXaml Update="Views\PloegPage.xaml">
 	    <Generator>MSBuild:Compile</Generator>
 	  </MauiXaml>
