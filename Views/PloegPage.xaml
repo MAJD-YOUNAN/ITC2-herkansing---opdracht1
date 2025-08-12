@@ -7,8 +7,35 @@
              x:DataType="viewmodels:PloegViewModel" 
              Title="{Binding Title}">
 
+    
+    <ContentPage.MenuBarItems>
+        
+        <MenuBarItem Text="Beheer">
+            <MenuFlyoutItem Text="Home"        Clicked="Nav_Home"/>
+            <MenuFlyoutItem Text="Categorieën" Clicked="Nav_Categorie"/>
+            <MenuFlyoutItem Text="Clubs"       Clicked="Nav_Club"/>
+            <MenuFlyoutItem Text="Sporten"     Clicked="Nav_Sport"/>
+            <MenuFlyoutItem Text="Spelers"     Clicked="Nav_Speler"/>
+            <MenuFlyoutItem Text="Ploegen"     Clicked="Nav_Ploeg"/>
+            <MenuFlyoutItem Text="Wedstrijden" Clicked="Nav_Wedstrijd"/>
+        </MenuBarItem>
+
+        
+        <MenuBarItem Text="Overzichten">
+            <MenuFlyoutItem Text="Clubs &amp; Ploegen"       Clicked="Nav_ClubsPloegen"/>
+            <MenuFlyoutItem Text="Spelers per Ploeg"        Clicked="Nav_PloegenSpelers"/>
+            <MenuFlyoutItem Text="Ploegresultaten (W/G/V)"  Clicked="Nav_PloegStats"/>
+        </MenuBarItem>
+    </ContentPage.MenuBarItems>
+    
+
+    
     <Grid RowDefinitions="*" ColumnDefinitions="*, *">
-        <CollectionView Grid.Row="0" Grid.Column="0" SelectionMode="Single" ItemsSource="{Binding Ploeg}" EmptyView="No items to display" SelectedItem="{Binding SelectedPloeg}">
+        <CollectionView Grid.Row="0" Grid.Column="0"
+                        SelectionMode="Single"
+                        ItemsSource="{Binding Ploeg}"
+                        EmptyView="No items to display"
+                        SelectedItem="{Binding SelectedPloeg}">
             <CollectionView.ItemTemplate>
                 <DataTemplate x:DataType="models:Ploeg">
                     <VerticalStackLayout Padding="5">
@@ -18,31 +45,40 @@
             </CollectionView.ItemTemplate>
         </CollectionView>
 
-        <ActivityIndicator IsVisible="{Binding IsBusy}" IsRunning="{Binding IsBusy}" HorizontalOptions="Fill" VerticalOptions="Center" Color="{StaticResource Primary}" Grid.RowSpan="1" Grid.ColumnSpan="1" />
+        <ActivityIndicator IsVisible="{Binding IsBusy}"
+                           IsRunning="{Binding IsBusy}"
+                           HorizontalOptions="Fill"
+                           VerticalOptions="Center"
+                           Color="{StaticResource Primary}"
+                           Grid.RowSpan="1" Grid.ColumnSpan="1" />
 
-            
         <VerticalStackLayout Grid.Row="0" Grid.Column="1" Spacing="10">
             <Label Text="{Binding ActieLabel}" FontSize="Header"/>
             <Label Text="Naam" />
             <Entry Placeholder="Naam" Text="{Binding SelectedPloeg.Naam}" />
             <Label Text="Kies een categorie" />
             <Label Text="{Binding SelectedPloeg.Categorie.Naam}"/>
-            <Picker x:Name="PickerCategorie" ItemsSource="{Binding Categorie}" SelectedItem="{Binding SelectedPloeg.Categorie, Mode=TwoWay}"  ItemDisplayBinding="{Binding Naam}"/>
+            <Picker x:Name="PickerCategorie"
+                    ItemsSource="{Binding Categorie}"
+                    SelectedItem="{Binding SelectedPloeg.Categorie, Mode=TwoWay}"
+                    ItemDisplayBinding="{Binding Naam}"/>
             <Label Text="Kies een club" />
-            <Picker ItemsSource="{Binding Club}" SelectedItem="{Binding SelectedPloeg.Club}"  ItemDisplayBinding="{Binding Naam}" />
+            <Picker ItemsSource="{Binding Club}"
+                    SelectedItem="{Binding SelectedPloeg.Club}"
+                    ItemDisplayBinding="{Binding Naam}" />
             <Label Text="Kies een sport" />
-            <Picker ItemsSource="{Binding Sport}" SelectedItem="{Binding SelectedPloeg.Sport}"  ItemDisplayBinding="{Binding Naam}" />
+            <Picker ItemsSource="{Binding Sport}"
+                    SelectedItem="{Binding SelectedPloeg.Sport}"
+                    ItemDisplayBinding="{Binding Naam}" />
 
             <HorizontalStackLayout Spacing="10">
                 <Button Text="Toevoegen" Command="{Binding ToevoegenCommand}"/>
-                <Button Text="Wijzigen" Command="{Binding WijzigenCommand}"/>
+                <Button Text="Wijzigen"   Command="{Binding WijzigenCommand}"/>
                 <Button Text="Verwijderen" Command="{Binding VerwijderenCommand}"/>
                 <Button Text="Deselecteren" Command="{Binding DeselecterenCommand}"/>
             </HorizontalStackLayout>
+
             <Button Text="Speler toewijzen" Command="{Binding GoToToewijzenCommand}"/>
         </VerticalStackLayout>
-
-
-
     </Grid>
 </ContentPage>
