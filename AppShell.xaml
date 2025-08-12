@@ -1,27 +1,65 @@
-<?xml version="1.0" encoding="UTF-8" ?>
+<?xml version="1.0" encoding="utf-8" ?>
 <Shell
     x:Class="ITC2Wedstrijd.AppShell"
     xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
     xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
     xmlns:views="clr-namespace:ITC2Wedstrijd.Views"
+    Title="ITC2Wedstrijd"
     FlyoutBehavior="Locked"
-    FlyoutWidth="200"
-    Title="ITC2Wedstrijd">
+    FlyoutWidth="220">
 
-    <ShellContent Title="Home" 
-                    ContentTemplate="{DataTemplate views:MainPage}"/>
-    <ShellContent Title="Categorie"
-                    ContentTemplate="{DataTemplate views:CategoriePage}" />
-    <ShellContent Title="Club"
-                    ContentTemplate="{DataTemplate views:ClubPage}" />
-    <ShellContent Title="Sport"
-                    ContentTemplate="{DataTemplate views:SportPage}" />
-    <ShellContent Title="Speler"
-                    ContentTemplate="{DataTemplate views:SpelerPage}" />
-    <ShellContent Title="Ploeg"
-                    ContentTemplate="{DataTemplate views:PloegPage}" />
+    
+    <Shell.MenuBarItems>
 
-    <ShellContent Title="Wedstrijden"
-                  ContentTemplate="{DataTemplate views:WedstrijdPage}" />
+        
+        <MenuBarItem Text="Beheer">
+            <MenuFlyoutItem Text="Home"        Clicked="Nav_Home"/>
+            <MenuFlyoutItem Text="Categorieën" Clicked="Nav_Categorie"/>
+            <MenuFlyoutItem Text="Clubs"       Clicked="Nav_Club"/>
+            <MenuFlyoutItem Text="Sporten"     Clicked="Nav_Sport"/>
+            <MenuFlyoutItem Text="Spelers"     Clicked="Nav_Speler"/>
+            <MenuFlyoutItem Text="Ploegen"     Clicked="Nav_Ploeg"/>
+            <MenuFlyoutItem Text="Wedstrijden" Clicked="Nav_Wedstrijd"/>
+        </MenuBarItem>
+
+        
+        <MenuBarItem Text="Overzichten">
+            <MenuFlyoutItem Text="Clubs &amp; Ploegen"       Clicked="Nav_ClubsPloegen"/>
+            <MenuFlyoutItem Text="Spelers per Ploeg"        Clicked="Nav_PloegenSpelers"/>
+            <MenuFlyoutItem Text="Ploegresultaten (W/G/V)"  Clicked="Nav_PloegStats"/>
+        </MenuBarItem>
+
+    </Shell.MenuBarItems>
+    
+
+
+    
+    <FlyoutItem Title="Home" Route="Home">
+        <ShellContent Title="Home" ContentTemplate="{DataTemplate views:MainPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Categorie" Route="Categorie">
+        <ShellContent Title="Categorie" ContentTemplate="{DataTemplate views:CategoriePage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Club" Route="Club">
+        <ShellContent Title="Club" ContentTemplate="{DataTemplate views:ClubPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Sport" Route="Sport">
+        <ShellContent Title="Sport" ContentTemplate="{DataTemplate views:SportPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Speler" Route="Speler">
+        <ShellContent Title="Speler" ContentTemplate="{DataTemplate views:SpelerPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Ploeg" Route="Ploeg">
+        <ShellContent Title="Ploeg" ContentTemplate="{DataTemplate views:PloegPage}" />
+    </FlyoutItem>
+
+    <FlyoutItem Title="Wedstrijden" Route="Wedstrijden">
+        <ShellContent Title="Wedstrijden" ContentTemplate="{DataTemplate views:WedstrijdPage}" />
+    </FlyoutItem>
 
 </Shell>
