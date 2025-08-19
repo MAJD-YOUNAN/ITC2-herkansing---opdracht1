@@ -1,8 +1,12 @@
-﻿namespace ITC2Wedstrijd.Services.Interfaces
+﻿using ITC2Wedstrijd.Models;
+
+namespace ITC2Wedstrijd.Services.Interfaces
 {
     public interface ITheSportsDbService
     {
-        Task<ITC2Wedstrijd.Models.TeamApiResponse?> GetTeamsAsync();
+        Task<TeamApiResponse?> GetTeamsAsync();
+        Task<TeamApiResponse?> SearchTeamsAsync(string name);
     }
 }
+
 
