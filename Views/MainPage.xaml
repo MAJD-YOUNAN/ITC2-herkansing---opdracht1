@@ -27,6 +27,11 @@
                 <Button Text="Spelers per Ploeg" Grid.Row="2" Grid.Column="1" Margin="50" Command="{Binding GoToPloegenSpelersCommand}" />
                 <Button Text="Ploegresultaten (W/G/V)" Grid.Row="2" Grid.Column="2" Grid.ColumnSpan="3" Margin="50" Command="{Binding GoToPloegStatsCommand}" />
 
+                <Button
+    Text="API Teams (BE)"
+    Grid.Row="3" Grid.Column="0"
+    Margin="50"
+    Command="{Binding GoToTeamsApiCommand}" />
 
 
             </Grid>

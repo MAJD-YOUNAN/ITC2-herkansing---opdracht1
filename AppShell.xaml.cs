@@ -21,6 +21,8 @@ namespace ITC2Wedstrijd
             Routing.RegisterRoute(nameof(ClubsPloegenPage), typeof(ClubsPloegenPage));
             Routing.RegisterRoute(nameof(PloegenSpelersPage), typeof(PloegenSpelersPage));
             Routing.RegisterRoute(nameof(PloegStatsPage), typeof(PloegStatsPage));
+            Routing.RegisterRoute(nameof(TeamsApiPage), typeof(TeamsApiPage));
+
         }
 
        

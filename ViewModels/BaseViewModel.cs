@@ -1,4 +1,4 @@
-﻿
+﻿using ITC2Wedstrijd.Views;
 
 namespace ITC2Wedstrijd.ViewModels
 {
@@ -66,7 +66,7 @@ namespace ITC2Wedstrijd.ViewModels
 
 
 
-        // BaseViewModel.cs
+        
         [RelayCommand]
         public static async Task GoToPloegStatsAsync()
         {
@@ -80,7 +80,11 @@ namespace ITC2Wedstrijd.ViewModels
             }
         }
 
-
+        [RelayCommand]
+        public static async Task GoToTeamsApiAsync()
+        {
+            await Shell.Current.GoToAsync(nameof(TeamsApiPage));
+        }
 
 
     }
