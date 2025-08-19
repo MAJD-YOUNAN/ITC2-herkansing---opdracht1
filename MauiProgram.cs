@@ -44,6 +44,8 @@ namespace ITC2Wedstrijd
                 client.BaseAddress = new Uri("https://www.thesportsdb.com/api/v1/json/3/");
             });
 
+            builder.Services.AddSingleton<ITrainerRepository, TrainerRepository>();
+
 
 
             builder.Services.AddTransient<CategoriePage>();
@@ -59,8 +61,9 @@ namespace ITC2Wedstrijd
             builder.Services.AddTransient<PloegenSpelersPage>();
             builder.Services.AddTransient<PloegStatsPage>();
             builder.Services.AddTransient<TeamsApiPage>();
+            builder.Services.AddTransient<TrainerToewijzenPage>();
 
-            
+
             builder.Services.AddSingleton<CategorieViewModel>();
             builder.Services.AddSingleton<ClubViewModel>();
             builder.Services.AddSingleton<SportViewModel>();
@@ -75,6 +78,7 @@ namespace ITC2Wedstrijd
             builder.Services.AddTransient<PloegenSpelersViewModel>();
             builder.Services.AddTransient<PloegStatsViewModel>();
             builder.Services.AddTransient<TeamsApiViewModel>();
+            builder.Services.AddTransient<TrainerToewijzenViewModel>();
 
             return builder.Build();
         }

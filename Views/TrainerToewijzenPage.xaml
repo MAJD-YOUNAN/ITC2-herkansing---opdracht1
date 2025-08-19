@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="ITC2Wedstrijd.Views.TrainerToewijzenPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:viewmodels="clr-namespace:ITC2Wedstrijd.ViewModels"
+    xmlns:models="clr-namespace:ITC2Wedstrijd.Models"
+    x:DataType="viewmodels:TrainerToewijzenViewModel"
+    Title="{Binding Title}">
+
+    <Grid RowDefinitions="Auto,*" ColumnDefinitions="*,Auto,*" Padding="16" ColumnSpacing="24">
+       
+        <Label Grid.ColumnSpan="3"
+               Text="{Binding Title}"
+               Style="{StaticResource Title}" />
+
+       
+        <VerticalStackLayout Grid.Row="1" Grid.Column="0">
+            <Label Text="Beschikbare trainers" Style="{StaticResource SubTitle}" />
+            <CollectionView ItemsSource="{Binding Beschikbare}"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding GeselecteerdeBeschikbare}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Trainer">
+                        <Label Text="{Binding VolledigeNaam}" Padding="6,8" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+
+        
+        <VerticalStackLayout Grid.Row="1" Grid.Column="1" VerticalOptions="Center" Spacing="12">
+            <Button Text="&gt;&gt;" Command="{Binding ToevoegenCommand}" />
+            <Button Text="&lt;&lt;" Command="{Binding VerwijderenCommand}" />
+        </VerticalStackLayout>
+
+        
+        <VerticalStackLayout Grid.Row="1" Grid.Column="2">
+            <Label Text="Trainers in de ploeg" Style="{StaticResource SubTitle}" />
+            <CollectionView ItemsSource="{Binding InPloeg}"
+                            SelectionMode="Single"
+                            SelectedItem="{Binding GeselecteerdeInPloeg}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Trainer">
+                        <Label Text="{Binding VolledigeNaam}" Padding="6,8" />
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </Grid>
+</ContentPage>

@@ -128,5 +128,20 @@
         {
             Ploeg = new ObservableCollection<Ploeg>(_ploegRepository.PloegOphalen());
         }
+
+
+        [RelayCommand]
+        private async Task GoToTrainerToewijzenAsync()
+        {
+            if (SelectedPloeg == null)
+                return;
+
+           
+            await Shell.Current.GoToAsync(nameof(TrainerToewijzenPage), true, new Dictionary<string, object>
+        {
+            { "Ploeg", SelectedPloeg }
+        });
+        }
+
     }
 }
