@@ -38,14 +38,14 @@ namespace ITC2Wedstrijd
             builder.Services.AddSingleton<SpelerPloegRepository>();
             builder.Services.AddSingleton<IWedstrijdRepository, WedstrijdRepository>();
 
-            
+
             builder.Services.AddHttpClient<ITheSportsDbService, TheSportsDbService>(client =>
             {
-                
                 client.BaseAddress = new Uri("https://www.thesportsdb.com/api/v1/json/3/");
             });
 
-            
+
+
             builder.Services.AddTransient<CategoriePage>();
             builder.Services.AddTransient<ClubPage>();
             builder.Services.AddTransient<SportPage>();

@@ -5,6 +5,7 @@ namespace ITC2Wedstrijd.Views
     public partial class TeamsApiPage : ContentPage
     {
         private readonly TeamsApiViewModel _vm;
+
         public TeamsApiPage(TeamsApiViewModel vm)
         {
             InitializeComponent();
@@ -15,7 +16,8 @@ namespace ITC2Wedstrijd.Views
         protected override async void OnAppearing()
         {
             base.OnAppearing();
-            await _vm.LoadAsync();
+            
+            await _vm.LoadAsyncCommand.ExecuteAsync(null);
         }
     }
 }

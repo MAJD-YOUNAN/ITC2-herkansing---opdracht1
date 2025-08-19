@@ -6,18 +6,20 @@ namespace ITC2Wedstrijd.Services
 {
     public class TheSportsDbService : ITheSportsDbService
     {
-        private readonly HttpClient _httpClient;
+        private readonly HttpClient _http;
 
         public TheSportsDbService(HttpClient httpClient)
         {
-            _httpClient = httpClient;
+            _http = httpClient;
         }
 
-        public async Task<TeamApiResponse?> GetTeamsAsync()
+        public Task<TeamApiResponse?> GetTeamsAsync()
+            => _http.GetFromJsonAsync<TeamApiResponse>("search_all_teams.php?s=Soccer&c=Belgium");
+
+        public Task<TeamApiResponse?> SearchTeamsAsync(string name)
         {
-            
-            const string url = "search_all_teams.php?s=Soccer&c=Belgium";
-            return await _httpClient.GetFromJsonAsync<TeamApiResponse>(url);
+            var q = System.Net.WebUtility.UrlEncode(name ?? string.Empty);
+            return _http.GetFromJsonAsync<TeamApiResponse>($"searchteams.php?t={q}");
         }
     }
 }
