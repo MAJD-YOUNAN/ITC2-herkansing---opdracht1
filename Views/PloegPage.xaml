@@ -76,6 +76,9 @@
                 <Button Text="Wijzigen"   Command="{Binding WijzigenCommand}"/>
                 <Button Text="Verwijderen" Command="{Binding VerwijderenCommand}"/>
                 <Button Text="Deselecteren" Command="{Binding DeselecterenCommand}"/>
+
+                <Button Text="Trainers toewijzen" Command="{Binding GoToTrainerToewijzenCommand}" />
+
             </HorizontalStackLayout>
 
             <Button Text="Speler toewijzen" Command="{Binding GoToToewijzenCommand}"/>

@@ -22,10 +22,11 @@ namespace ITC2Wedstrijd
             Routing.RegisterRoute(nameof(PloegenSpelersPage), typeof(PloegenSpelersPage));
             Routing.RegisterRoute(nameof(PloegStatsPage), typeof(PloegStatsPage));
             Routing.RegisterRoute(nameof(TeamsApiPage), typeof(TeamsApiPage));
+            Routing.RegisterRoute(nameof(TrainerToewijzenPage), typeof(TrainerToewijzenPage));
 
         }
 
-       
+
         private static Task Go(string route) => Shell.Current.GoToAsync(route);
 
         
