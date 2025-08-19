@@ -1,10 +1,14 @@
 ﻿using Microsoft.Extensions.Logging;
+using Microsoft.Extensions.DependencyInjection;
 
 using ITC2Wedstrijd.Data.IRepository;
 using ITC2Wedstrijd.Data.Repository;
+
 using ITC2Wedstrijd.ViewModels;
 using ITC2Wedstrijd.Views;
 
+using ITC2Wedstrijd.Services;
+using ITC2Wedstrijd.Services.Interfaces;
 
 namespace ITC2Wedstrijd
 {
@@ -22,21 +26,26 @@ namespace ITC2Wedstrijd
                 });
 
 #if DEBUG
-    		builder.Logging.AddDebug();
+            builder.Logging.AddDebug();
 #endif
 
+            
             builder.Services.AddSingleton<CategorieRepository>();
             builder.Services.AddSingleton<ClubRepository>();
             builder.Services.AddSingleton<SportRepository>();
             builder.Services.AddSingleton<SpelerRepository>();
             builder.Services.AddSingleton<PloegRepository>();
             builder.Services.AddSingleton<SpelerPloegRepository>();
-
             builder.Services.AddSingleton<IWedstrijdRepository, WedstrijdRepository>();
 
+            
+            builder.Services.AddHttpClient<ITheSportsDbService, TheSportsDbService>(client =>
+            {
+                
+                client.BaseAddress = new Uri("https://www.thesportsdb.com/api/v1/json/3/");
+            });
 
-
-
+            
             builder.Services.AddTransient<CategoriePage>();
             builder.Services.AddTransient<ClubPage>();
             builder.Services.AddTransient<SportPage>();
@@ -44,17 +53,14 @@ namespace ITC2Wedstrijd
             builder.Services.AddTransient<PloegPage>();
             builder.Services.AddTransient<ToewijzenPage>();
             builder.Services.AddTransient<MainPage>();
-
             builder.Services.AddTransient<WedstrijdPage>();
             builder.Services.AddTransient<WedstrijdDetailPage>();
             builder.Services.AddTransient<ClubsPloegenPage>();
             builder.Services.AddTransient<PloegenSpelersPage>();
             builder.Services.AddTransient<PloegStatsPage>();
+            builder.Services.AddTransient<TeamsApiPage>();
 
-
-            builder.Services.AddSingleton<IWedstrijdRepository, WedstrijdRepository>();
-            builder.Services.AddSingleton<WedstrijdRepository>();
-
+            
             builder.Services.AddSingleton<CategorieViewModel>();
             builder.Services.AddSingleton<ClubViewModel>();
             builder.Services.AddSingleton<SportViewModel>();
@@ -68,6 +74,7 @@ namespace ITC2Wedstrijd
             builder.Services.AddTransient<ClubsPloegenViewModel>();
             builder.Services.AddTransient<PloegenSpelersViewModel>();
             builder.Services.AddTransient<PloegStatsViewModel>();
+            builder.Services.AddTransient<TeamsApiViewModel>();
 
             return builder.Build();
         }
